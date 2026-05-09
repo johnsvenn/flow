@@ -13,11 +13,11 @@
     --color-text: #2c2c2c;
     --color-text-secondary: #7a7770;
     --color-text-muted: #a8a49c;
-    --color-accent: #5a7c65;
-    --color-accent-hover: #4a6955;
-    --color-accent-light: #e8f0ea;
-    --color-danger: #c45c5c;
-    --color-danger-hover: #b04a4a;
+    --color-accent: #fff;
+    --color-accent-hover: #e38901;
+    --color-accent-light: #2961af;
+    --color-danger: #c2185b;
+    --color-danger-hover: #e91e63;
     --color-danger-light: #fdf0f0;
 
     /* Typography */
@@ -125,7 +125,7 @@ body {
 
 .main-content {
     display: grid;
-    grid-template-columns: minmax(300px, 35%) 1fr;
+    grid-template-columns: minmax(500px, 55%) 1fr;
     flex: 1;
     overflow: hidden;
 }
@@ -153,7 +153,6 @@ body {
 .field-label {
     font-size: var(--font-size-xs);
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--color-text-secondary);
 }
@@ -169,7 +168,6 @@ body {
 .notes-header h2 {
     font-size: var(--font-size-sm);
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--color-text-secondary);
 }
@@ -177,6 +175,16 @@ body {
 .notes-hint {
     font-size: var(--font-size-xs);
     color: var(--color-text-muted);
+}
+
+.notes-columns {
+    display: flex;
+    gap: var(--space-lg);
+}
+
+.notes-columns .notes-list {
+    flex: 1;
+    min-width: 0;
 }
 
 .notes-list {
@@ -191,7 +199,8 @@ body {
     gap: var(--space-sm);
 }
 
-.note-number {
+.note-number,
+.help-button {
     flex-shrink: 0;
     width: 22px;
     height: 22px;
@@ -204,6 +213,16 @@ body {
     background: var(--color-bg);
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
+}
+
+.help-button {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.help-button:hover {
+    background: var(--color-accent-light);
+    color: var(--color-surface);
 }
 
 .note-row:has(.note-input:not(:placeholder-shown)) .note-number {
@@ -256,7 +275,6 @@ body {
 .right-panel-header h2 {
     font-size: var(--font-size-sm);
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--color-text-secondary);
 }
@@ -397,8 +415,8 @@ select {
 }
 
 .btn:hover {
-    background: var(--color-surface-hover);
-    border-color: var(--color-border-focus);
+    background: var(--color-accent-light);
+    border-color: var(--color-surface);
 }
 
 .btn:active {
@@ -484,4 +502,94 @@ select {
     font-size: var(--font-size-sm);
     color: var(--color-text-muted);
     margin-bottom: var(--space-xl);
+}
+
+/* ---- Help Modal ---- */
+
+.help-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+}
+
+.help-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.help-section-title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.help-section-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.help-shortcut-columns {
+    display: flex;
+    gap: var(--space-lg);
+}
+
+.help-shortcut-table {
+    flex: 1;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.help-shortcut-table th {
+    text-align: left;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.help-shortcut-table td {
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.help-shortcut-table tr:last-child td {
+    border-bottom: none;
+}
+
+.help-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-left: var(--space-lg);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    font-family: var(--font-family);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 0 var(--color-border);
 }

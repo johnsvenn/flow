@@ -21,6 +21,8 @@
 
             <span class="toolbar-spacer" />
             <span class="toolbar-filename">{{ currentFilename }}</span>
+            <span class="help-button"
+                  @click="helpModal">?</span>
         </header>
 
         <!-- Main Content -->
@@ -46,25 +48,48 @@
                 <div class="field-group">
                     <div class="notes-header">
                         <h2>Shortcuts</h2>
-                        <span class="notes-hint">Ctrl + number</span>
+                        <span class="notes-hint">Ctrl + number / letter</span>
                     </div>
 
-                    <div class="notes-list">
-                        <div v-for="(note, index) in notes"
-                             :key="index"
-                             class="note-row">
-                            <span class="note-number">{{ displayKey(index) }}</span>
-                            <input :id="`note-input-${index}`"
-                                   type="text"
-                                   class="note-input"
-                                   :value="note"
-                                   :placeholder="`Note ${displayKey(index)}…`"
-                                   @input="updateNote(index, $event.target.value)" />
-                            <button :id="`note-delete-${index}`"
-                                    class="note-delete"
-                                    title="Clear note"
-                                    :aria-label="`Clear note ${displayKey(index)}`"
-                                    @click="clearNote(index)">×</button>
+                    <div class="notes-columns">
+                        <!-- Column 1: indices 0–9, keys 1–9 then 0 -->
+                        <div class="notes-list">
+                            <div v-for="index in Array.from({length: 10}, (_, i) => i)"
+                                 :key="index"
+                                 class="note-row">
+                                <span class="note-number">{{ displayKey(index) }}</span>
+                                <input :id="`note-input-${index}`"
+                                       type="text"
+                                       class="note-input"
+                                       :value="notes[index]"
+                                       :placeholder="`Note ${displayKey(index)}…`"
+                                       @input="updateNote(index, $event.target.value)" />
+                                <button :id="`note-delete-${index}`"
+                                        class="note-delete"
+                                        title="Clear note"
+                                        :aria-label="`Clear note ${displayKey(index)}`"
+                                        @click="clearNote(index)">×</button>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: indices 10–19, keys q–p -->
+                        <div class="notes-list">
+                            <div v-for="index in Array.from({length: 10}, (_, i) => i + 10)"
+                                 :key="index"
+                                 class="note-row">
+                                <span class="note-number">{{ displayKey(index) }}</span>
+                                <input :id="`note-input-${index}`"
+                                       type="text"
+                                       class="note-input"
+                                       :value="notes[index]"
+                                       :placeholder="`Note ${displayKey(index)}…`"
+                                       @input="updateNote(index, $event.target.value)" />
+                                <button :id="`note-delete-${index}`"
+                                        class="note-delete"
+                                        title="Clear note"
+                                        :aria-label="`Clear note ${displayKey(index)}`"
+                                        @click="clearNote(index)">×</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -73,7 +98,7 @@
             <!-- Right Panel: Observations Textarea -->
             <main class="right-panel">
                 <div class="right-panel-header">
-                    <h2>Observations</h2>
+                    <h2>Text / Notes / Observations</h2>
                 </div>
                 <textarea id="body-textarea"
                           ref="textareaRef"
@@ -89,7 +114,10 @@
             <div class="empty-state-content">
                 <h2>Welcome to Flow</h2>
                 <p>Please create a new file or select an existing one to begin.</p>
-                <BaseButton isPrimary @click="handleNew">Create New File</BaseButton>
+                <BaseButton :is-primary="true" 
+                            @click="handleNew">
+                    Create New File
+                </BaseButton>
             </div>
         </div>
 
@@ -106,21 +134,80 @@
                      message="Enter a name for the new file:"
                      @confirm="onNewFileConfirm"
                      @cancel="showNewFileModal = false" />
+
+        <BaseModal v-if="showHelpModal"
+                   title="Help / About"
+                   @close="showHelpModal = false">
+            <div class="help-modal-content">
+
+                <section class="help-section">
+                    <h3 class="help-section-title">About Flow</h3>
+                    <p class="help-section-text">Flow is a minimal desktop app for fast, repetitive data entry — ideal for nature observations, field notes, or any structured logging workflow.</p>
+                </section>
+
+                <section class="help-section">
+                    <h3 class="help-section-title">Keyboard Shortcuts</h3>
+                    <p class="help-section-text">While the text area is focused, hold <kbd>Ctrl</kbd> (or <kbd>⌘</kbd> on macOS) and press a key to instantly append the matching shortcut note on a new line.</p>
+
+                    <div class="help-shortcut-columns">
+                        <table class="help-shortcut-table">
+                            <thead>
+                                <tr><th>Key</th><th>Slot</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><kbd>1</kbd> – <kbd>9</kbd></td><td>Notes 1 – 9</td></tr>
+                                <tr><td><kbd>0</kbd></td><td>Note 10</td></tr>
+                            </tbody>
+                        </table>
+                        <table class="help-shortcut-table">
+                            <thead>
+                                <tr><th>Key</th><th>Slot</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><kbd>Q</kbd> – <kbd>P</kbd></td><td>Notes 11 – 20</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="help-section">
+                    <h3 class="help-section-title">Working with Files</h3>
+                    <ul class="help-list">
+                        <li><strong>+ New</strong> — Creates a fresh JSON file to store your session data.</li>
+                        <li><strong>Save As</strong> — Saves a copy of the current file to a new location.</li>
+                        <li><strong>File selector</strong> — Switch between previously opened files.</li>
+                        <li>All changes are <strong>auto-saved</strong> after 2 seconds of inactivity.</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h3 class="help-section-title">Tips</h3>
+                    <ul class="help-list">
+                        <li>Fill in the <strong>Title</strong> and <strong>Description</strong> fields to give your session context.</li>
+                        <li>Keep shortcut notes short — they are appended verbatim into the text area.</li>
+                        <li>The status bar at the bottom shows whether your work has been saved.</li>
+                    </ul>
+                </section>
+
+            </div>
+        </BaseModal>
     </div>
 </template>
 
 <script setup>
 import { ref, computed, watch, onMounted, nextTick, toRaw } from 'vue'
 import PromptModal from './components/BaseModal/PromptModal.vue'
+import BaseModal from './components/BaseModal/BaseModal.vue'
 import BaseButton from './components/BaseButton/BaseButton.vue'
 
 // ---- State ----
 
-const showNewFileModal = ref(false)
+const showNewFileModal = ref(false);
+const showHelpModal = ref(false);
 const filePath = ref(null)
 const title = ref('')
 const description = ref('')
-const notes = ref(Array(10).fill(''))
+const notes = ref(Array(20).fill(''))
 const body = ref('')
 const saveStatus = ref('idle')
 const fileList = ref([])
@@ -146,9 +233,12 @@ const statusLabel = computed(() => {
 
 // ---- Display Helpers ----
 
+const QROW_KEYS = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p']
+
 function displayKey(index) {
-  // Keys 1–9 map to indices 0–8, key 0 maps to index 9
-  return index === 9 ? '0' : String(index + 1)
+  if (index < 9) return String(index + 1)   // 1–9
+  if (index === 9) return '0'               // 0
+  return QROW_KEYS[index - 10]             // q–p
 }
 
 // ---- Note Management ----
@@ -178,6 +268,9 @@ function handleKeydown(event) {
     noteIndex = parseInt(key) - 1
   } else if (key === '0') {
     noteIndex = 9
+  } else {
+    const qrowIndex = QROW_KEYS.indexOf(key.toLowerCase())
+    if (qrowIndex !== -1) noteIndex = 10 + qrowIndex
   }
 
   if (noteIndex === -1) return
@@ -213,6 +306,10 @@ async function refreshFileList() {
 
 function handleNew() {
   showNewFileModal.value = true
+}
+
+function helpModal() {
+  showHelpModal.value = true
 }
 
 async function onNewFileConfirm(name) {
