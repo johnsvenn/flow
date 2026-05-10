@@ -20,7 +20,6 @@
             </select>
 
             <span class="toolbar-spacer" />
-            <span class="toolbar-filename">{{ currentFilename }}</span>
             <span class="help-button"
                   @click="helpModal">?</span>
         </header>

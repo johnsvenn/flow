@@ -91,7 +91,9 @@
     }
 
     .base-modal__close:hover {
-        background: var(--color-surface-hover);
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-primary-contrast);
     }
 
     .base-modal__body {

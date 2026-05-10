@@ -88,7 +88,7 @@
     .prompt-modal__input:focus {
         outline: none;
         border-color: var(--color-border-focus);
-        box-shadow: 0 0 0 2px rgba(90, 124, 101, 0.1);
+        box-shadow: 0 0 0 2px rgba(41, 97, 175, 0.1);
     }
 
     .prompt-modal__actions {

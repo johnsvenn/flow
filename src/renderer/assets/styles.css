@@ -13,12 +13,21 @@
     --color-text: #2c2c2c;
     --color-text-secondary: #7a7770;
     --color-text-muted: #a8a49c;
-    --color-accent: #fff;
-    --color-accent-hover: #e38901;
-    --color-accent-light: #2961af;
+    
+    /* Brand / Accents */
+    --color-primary: #2961af;
+    --color-primary-hover: #1e4a8a;
+    --color-primary-contrast: #ffffff;
+    
     --color-danger: #c2185b;
-    --color-danger-hover: #e91e63;
+    --color-danger-hover: #a0134d;
     --color-danger-light: #fdf0f0;
+    
+    --color-success: #4CAF50;
+    --color-success-light: #e8f5e9;
+    
+    --color-warning: #d4a843;
+    --color-warning-light: #fff8e1;
 
     /* Typography */
     --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -209,8 +218,7 @@ body {
     justify-content: center;
     font-size: var(--font-size-xs);
     font-weight: 600;
-    color: var(--color-text-muted);
-    background: var(--color-bg);
+    background: var(--color-surface);
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
 }
@@ -221,14 +229,15 @@ body {
 }
 
 .help-button:hover {
-    background: var(--color-accent-light);
-    color: var(--color-surface);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-contrast);
 }
 
 .note-row:has(.note-input:not(:placeholder-shown)) .note-number {
-    color: var(--color-accent);
-    background: var(--color-accent-light);
-    border-color: var(--color-accent);
+    color: var(--color-primary-contrast);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .note-input {
@@ -253,8 +262,8 @@ body {
 }
 
 .note-delete:hover {
-    color: var(--color-danger);
-    background: var(--color-danger-light);
+    color: var(--color-primary-contrast);
+    background: var(--color-danger);
     border-color: var(--color-danger);
 }
 
@@ -320,11 +329,11 @@ body {
 }
 
 .status-indicator.saved {
-    background: var(--color-accent);
+    background: var(--color-success);
 }
 
 .status-indicator.saving {
-    background: #d4a843;
+    background: var(--color-warning);
     animation: pulse 1s ease infinite;
 }
 
@@ -376,7 +385,7 @@ select {
 input[type="text"]:focus,
 select:focus {
     border-color: var(--color-border-focus);
-    box-shadow: 0 0 0 2px rgba(90, 124, 101, 0.1);
+    box-shadow: 0 0 0 2px rgba(41, 97, 175, 0.1);
 }
 
 input[type="text"]::placeholder {
@@ -414,24 +423,30 @@ select {
     white-space: nowrap;
 }
 
-.btn:hover {
-    background: var(--color-accent-light);
-    border-color: var(--color-surface);
+.btn:hover:not(:disabled) {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-contrast);
 }
 
-.btn:active {
+.btn:active:not(:disabled) {
     transform: scale(0.98);
 }
 
-.btn-primary {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: white;
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.btn-primary:hover {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+.btn-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
 }
 
 .btn-danger {
@@ -440,8 +455,8 @@ select {
     border-color: var(--color-danger);
 }
 
-.btn-danger:hover {
-    color: white;
+.btn-danger:hover:not(:disabled) {
+    color: var(--color-primary-contrast);
     background: var(--color-danger);
     border-color: var(--color-danger);
 }

@@ -38,9 +38,9 @@
 
 <style scoped lang="scss">
     .confirm-modal__content {
-        padding: 20px;
-        font-size: 14px;
-        color: #333;
+        padding: var(--space-xl);
+        font-size: var(--font-size-base);
+        color: var(--color-text);
         
         p {
             margin: 0;
@@ -51,9 +51,9 @@
     .confirm-modal__actions {
         display: flex;
         justify-content: space-between;
-        gap: 10px;
-        padding: 16px 20px;
-        border-top: 1px solid #ccc;
-        border-radius: 0 0 8px 8px;
+        gap: var(--space-md);
+        padding: var(--space-lg) var(--space-xl);
+        border-top: 1px solid var(--color-border);
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     }
 </style>
