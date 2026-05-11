@@ -11,36 +11,36 @@
 </template>
 
 <script setup>
-    import { computed } from 'vue';
-    import * as LucideIcons from 'lucide-vue-next';
+import * as LucideIcons from 'lucide-vue-next';
+import { computed } from 'vue';
 
-    const props = defineProps({
-        icon: {
-            type: String,
-            required: false,
-            default: null,
-        },
-        isDanger: {
-            type: Boolean,
-            default: false,
-        },
-        isPrimary: {
-            type: Boolean,
-            default: false,
-        },
-        label: {
-            type: String,
-            required: false,
-            default: null,
-        },
-    });
+const props = defineProps({
+    icon: {
+        type: String,
+        required: false,
+        default: null,
+    },
+    isDanger: {
+        type: Boolean,
+        default: false,
+    },
+    isPrimary: {
+        type: Boolean,
+        default: false,
+    },
+    label: {
+        type: String,
+        required: false,
+        default: null,
+    },
+});
 
-    defineEmits(['click']);
+defineEmits(['click']);
 
-    const iconComponent = computed(() => {
-        if (!props.icon) return null;
-        return LucideIcons[props.icon] || null;
-    });
+const iconComponent = computed(() => {
+    if (!props.icon) return null;
+    return LucideIcons[props.icon] || null;
+});
 </script>
 
 <style scoped>

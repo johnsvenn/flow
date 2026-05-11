@@ -11,29 +11,29 @@
 </template>
 
 <script setup>
-    import BaseModal from './BaseModal.vue';
-    import BaseButton from '../BaseButton/BaseButton.vue';
+import BaseButton from '../BaseButton/BaseButton.vue';
+import BaseModal from './BaseModal.vue';
 
-    defineProps({
-        title: {
-            type: String,
-            required: true
-        },
-        message: {
-            type: String,
-            required: true
-        },
-        confirmText: {
-            type: String,
-            default: 'Confirm'
-        },
-        cancelText: {
-            type: String,
-            default: 'Cancel'
-        }
-    });
+defineProps({
+    title: {
+        type: String,
+        required: true
+    },
+    message: {
+        type: String,
+        required: true
+    },
+    confirmText: {
+        type: String,
+        default: 'Confirm'
+    },
+    cancelText: {
+        type: String,
+        default: 'Cancel'
+    }
+});
 
-    defineEmits(['confirm', 'cancel']);
+defineEmits(['confirm', 'cancel']);
 </script>
 
 <style scoped lang="scss">
@@ -41,7 +41,7 @@
         padding: var(--space-xl);
         font-size: var(--font-size-base);
         color: var(--color-text);
-        
+
         p {
             margin: 0;
             line-height: 1.5;

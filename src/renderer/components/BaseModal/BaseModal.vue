@@ -17,26 +17,26 @@
 </template>
 
 <script setup>
-    import { ref, onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 
-    defineProps({
-        title: {
-            type: String,
-            required: true,
-        },
-        showCloseButton: {
-            type: Boolean,
-            default: true,
-        },
-    });
+defineProps({
+    title: {
+        type: String,
+        required: true,
+    },
+    showCloseButton: {
+        type: Boolean,
+        default: true,
+    },
+});
 
-    defineEmits(['close']);
+defineEmits(['close']);
 
-    const modalRef = ref(null);
+const modalRef = ref(null);
 
-    onMounted(() => {
-        modalRef.value?.focus();
-    });
+onMounted(() => {
+    modalRef.value?.focus();
+});
 </script>
 
 <style scoped>

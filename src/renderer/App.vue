@@ -113,7 +113,7 @@
             <div class="empty-state-content">
                 <h2>Welcome to Flow</h2>
                 <p>Please create a new file or select an existing one to begin.</p>
-                <BaseButton :is-primary="true" 
+                <BaseButton :is-primary="true"
                             @click="handleNew">
                     Create New File
                 </BaseButton>
@@ -194,222 +194,222 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, nextTick, toRaw } from 'vue'
-import PromptModal from './components/BaseModal/PromptModal.vue'
-import BaseModal from './components/BaseModal/BaseModal.vue'
-import BaseButton from './components/BaseButton/BaseButton.vue'
+import BaseButton from './components/BaseButton/BaseButton.vue';
+import BaseModal from './components/BaseModal/BaseModal.vue';
+import PromptModal from './components/BaseModal/PromptModal.vue';
+import { computed, nextTick, onMounted, ref, toRaw, watch } from 'vue';
 
 // ---- State ----
 
 const showNewFileModal = ref(false);
 const showHelpModal = ref(false);
-const filePath = ref(null)
-const title = ref('')
-const description = ref('')
-const notes = ref(Array(20).fill(''))
-const body = ref('')
-const saveStatus = ref('idle')
-const fileList = ref([])
-const notesDir = ref('')
-const textareaRef = ref(null)
+const filePath = ref(null);
+const title = ref('');
+const description = ref('');
+const notes = ref(Array(20).fill(''));
+const body = ref('');
+const saveStatus = ref('idle');
+const fileList = ref([]);
+const notesDir = ref('');
+const textareaRef = ref(null);
 
 // ---- Computed ----
 
 const currentFilename = computed(() => {
-  if (!filePath.value) return 'No file selected'
-  const parts = filePath.value.split('/')
-  return parts[parts.length - 1]
-})
+    if (!filePath.value) return 'No file selected';
+    const parts = filePath.value.split('/');
+    return parts[parts.length - 1];
+});
 
 const statusLabel = computed(() => {
-  switch (saveStatus.value) {
-    case 'saved': return 'Saved'
-    case 'saving': return 'Saving…'
-    case 'unsaved': return 'Unsaved changes'
-    default: return 'Ready'
-  }
-})
+    switch (saveStatus.value) {
+        case 'saved': return 'Saved';
+        case 'saving': return 'Saving…';
+        case 'unsaved': return 'Unsaved changes';
+        default: return 'Ready';
+    }
+});
 
 // ---- Display Helpers ----
 
-const QROW_KEYS = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p']
+const QROW_KEYS = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'];
 
 function displayKey(index) {
-  if (index < 9) return String(index + 1)   // 1–9
-  if (index === 9) return '0'               // 0
-  return QROW_KEYS[index - 10]             // q–p
+    if (index < 9) return String(index + 1);   // 1–9
+    if (index === 9) return '0';               // 0
+    return QROW_KEYS[index - 10];             // q–p
 }
 
 // ---- Note Management ----
 
 function updateNote(index, value) {
-  const updated = [...notes.value]
-  updated[index] = value
-  notes.value = updated
+    const updated = [...notes.value];
+    updated[index] = value;
+    notes.value = updated;
 }
 
 function clearNote(index) {
-  const updated = [...notes.value]
-  updated[index] = ''
-  notes.value = updated
+    const updated = [...notes.value];
+    updated[index] = '';
+    notes.value = updated;
 }
 
 // ---- Keyboard Shortcuts ----
 
 function handleKeydown(event) {
-  const isMod = event.ctrlKey || event.metaKey
-  if (!isMod) return
+    const isMod = event.ctrlKey || event.metaKey;
+    if (!isMod) return;
 
-  const key = event.key
-  let noteIndex = -1
+    const key = event.key;
+    let noteIndex = -1;
 
-  if (key >= '1' && key <= '9') {
-    noteIndex = parseInt(key) - 1
-  } else if (key === '0') {
-    noteIndex = 9
-  } else {
-    const qrowIndex = QROW_KEYS.indexOf(key.toLowerCase())
-    if (qrowIndex !== -1) noteIndex = 10 + qrowIndex
-  }
-
-  if (noteIndex === -1) return
-
-  const noteText = notes.value[noteIndex]
-  if (!noteText) return
-
-  event.preventDefault()
-
-  // Always append on a new line
-  if (body.value.length > 0 && !body.value.endsWith('\n')) {
-    body.value += '\n'
-  }
-  body.value += noteText + '\n'
-
-  // Scroll textarea to bottom
-  nextTick(() => {
-    if (textareaRef.value) {
-      textareaRef.value.scrollTop = textareaRef.value.scrollHeight
+    if (key >= '1' && key <= '9') {
+        noteIndex = parseInt(key) - 1;
+    } else if (key === '0') {
+        noteIndex = 9;
+    } else {
+        const qrowIndex = QROW_KEYS.indexOf(key.toLowerCase());
+        if (qrowIndex !== -1) noteIndex = 10 + qrowIndex;
     }
-  })
+
+    if (noteIndex === -1) return;
+
+    const noteText = notes.value[noteIndex];
+    if (!noteText) return;
+
+    event.preventDefault();
+
+    // Always append on a new line
+    if (body.value.length > 0 && !body.value.endsWith('\n')) {
+        body.value += '\n';
+    }
+    body.value += noteText + '\n';
+
+    // Scroll textarea to bottom
+    nextTick(() => {
+        if (textareaRef.value) {
+            textareaRef.value.scrollTop = textareaRef.value.scrollHeight;
+        }
+    });
 }
 
 // ---- File Operations ----
 
 async function refreshFileList() {
-  try {
-    fileList.value = await window.api.file.listFiles()
-  } catch {
-    fileList.value = []
-  }
+    try {
+        fileList.value = await window.api.file.listFiles();
+    } catch {
+        fileList.value = [];
+    }
 }
 
 function handleNew() {
-  showNewFileModal.value = true
+    showNewFileModal.value = true;
 }
 
 function helpModal() {
-  showHelpModal.value = true
+    showHelpModal.value = true;
 }
 
 async function onNewFileConfirm(name) {
-  showNewFileModal.value = false
-  if (!name || !name.trim()) return
+    showNewFileModal.value = false;
+    if (!name || !name.trim()) return;
 
-  try {
-    const newPath = await window.api.file.new(name.trim())
-    await refreshFileList()
-    await loadFile(newPath)
-  } catch (err) {
-    console.error('Failed to create file:', err)
-  }
+    try {
+        const newPath = await window.api.file.new(name.trim());
+        await refreshFileList();
+        await loadFile(newPath);
+    } catch (err) {
+        console.error('Failed to create file:', err);
+    }
 }
 
 async function handleFileSelect(event) {
-  const selectedPath = event.target.value
-  if (!selectedPath) return
-  await loadFile(selectedPath)
+    const selectedPath = event.target.value;
+    if (!selectedPath) return;
+    await loadFile(selectedPath);
 }
 
 async function handleSaveAs() {
-  try {
-    const newPath = await window.api.file.saveAs({
-      title: title.value,
-      description: description.value,
-      notes: toRaw(notes.value),
-      body: body.value
-    })
+    try {
+        const newPath = await window.api.file.saveAs({
+            title: title.value,
+            description: description.value,
+            notes: toRaw(notes.value),
+            body: body.value
+        });
 
-    if (newPath) {
-      filePath.value = newPath
-      saveStatus.value = 'saved'
-      await refreshFileList()
+        if (newPath) {
+            filePath.value = newPath;
+            saveStatus.value = 'saved';
+            await refreshFileList();
+        }
+    } catch (err) {
+        console.error('Failed to save as:', err);
     }
-  } catch (err) {
-    console.error('Failed to save as:', err)
-  }
 }
 
 async function loadFile(path) {
-  try {
-    const data = await window.api.file.open(path)
-    // Skip the next 2 watcher triggers (one for [title, description, body],
-    // one for the deep notes watcher) to prevent auto-saving loaded data
-    skipSaveCount = 2
-    filePath.value = data.path
-    title.value = data.title
-    description.value = data.description
-    notes.value = data.notes
-    body.value = data.body
-    saveStatus.value = 'saved'
-  } catch (err) {
-    console.error('Failed to open file:', err)
-  }
+    try {
+        const data = await window.api.file.open(path);
+        // Skip the next 2 watcher triggers (one for [title, description, body],
+        // one for the deep notes watcher) to prevent auto-saving loaded data
+        skipSaveCount = 2;
+        filePath.value = data.path;
+        title.value = data.title;
+        description.value = data.description;
+        notes.value = data.notes;
+        body.value = data.body;
+        saveStatus.value = 'saved';
+    } catch (err) {
+        console.error('Failed to open file:', err);
+    }
 }
 
 // ---- Auto-Save (2s debounce) ----
 
-let saveTimeout = null
-let skipSaveCount = 0
+let saveTimeout = null;
+let skipSaveCount = 0;
 
 function debouncedSave() {
-  if (!filePath.value) return
-  if (skipSaveCount > 0) {
-    skipSaveCount--
-    return
-  }
-
-  saveStatus.value = 'unsaved'
-
-  if (saveTimeout) clearTimeout(saveTimeout)
-
-  saveTimeout = setTimeout(async () => {
-    try {
-      saveStatus.value = 'saving'
-      await window.api.file.save(filePath.value, {
-        title: title.value,
-        description: description.value,
-        notes: toRaw(notes.value),
-        body: body.value
-      })
-      saveStatus.value = 'saved'
-    } catch (err) {
-      console.error('Auto-save failed:', err)
-      saveStatus.value = 'unsaved'
+    if (!filePath.value) return;
+    if (skipSaveCount > 0) {
+        skipSaveCount--;
+        return;
     }
-  }, 2000)
+
+    saveStatus.value = 'unsaved';
+
+    if (saveTimeout) clearTimeout(saveTimeout);
+
+    saveTimeout = setTimeout(async() => {
+        try {
+            saveStatus.value = 'saving';
+            await window.api.file.save(filePath.value, {
+                title: title.value,
+                description: description.value,
+                notes: toRaw(notes.value),
+                body: body.value
+            });
+            saveStatus.value = 'saved';
+        } catch (err) {
+            console.error('Auto-save failed:', err);
+            saveStatus.value = 'unsaved';
+        }
+    }, 2000);
 }
 
-watch([title, description, body], debouncedSave)
-watch(notes, debouncedSave, { deep: true })
+watch([title, description, body], debouncedSave);
+watch(notes, debouncedSave, { deep: true });
 
 // ---- Init ----
 
-onMounted(async () => {
-  try {
-    notesDir.value = await window.api.file.ensureDir()
-    await refreshFileList()
-  } catch (err) {
-    console.error('Failed to initialise:', err)
-  }
-})
+onMounted(async() => {
+    try {
+        notesDir.value = await window.api.file.ensureDir();
+        await refreshFileList();
+    } catch (err) {
+        console.error('Failed to initialise:', err);
+    }
+});
 </script>

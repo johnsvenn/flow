@@ -3,8 +3,8 @@
         <div class="prompt-modal__content">
             <p v-if="message">{{ message }}</p>
             <input ref="inputRef"
-                   v-model="inputValue" 
-                   type="text" 
+                   v-model="inputValue"
+                   type="text"
                    :placeholder="placeholder"
                    class="prompt-modal__input"
                    @keyup.enter="handleConfirm" />
@@ -17,51 +17,51 @@
 </template>
 
 <script setup>
-    import { ref, onMounted, nextTick } from 'vue';
-    import BaseModal from './BaseModal.vue';
-    import BaseButton from '../BaseButton/BaseButton.vue';
+import BaseButton from '../BaseButton/BaseButton.vue';
+import BaseModal from './BaseModal.vue';
+import { nextTick, onMounted, ref } from 'vue';
 
-    const props = defineProps({
-        title: {
-            type: String,
-            required: true
-        },
-        message: {
-            type: String,
-            default: ''
-        },
-        placeholder: {
-            type: String,
-            default: ''
-        },
-        initialValue: {
-            type: String,
-            default: ''
-        },
-        confirmText: {
-            type: String,
-            default: 'Confirm'
-        },
-        cancelText: {
-            type: String,
-            default: 'Cancel'
-        }
-    });
-
-    const emit = defineEmits(['confirm', 'cancel']);
-
-    const inputValue = ref(props.initialValue);
-    const inputRef = ref(null);
-
-    function handleConfirm() {
-        emit('confirm', inputValue.value);
+const props = defineProps({
+    title: {
+        type: String,
+        required: true
+    },
+    message: {
+        type: String,
+        default: ''
+    },
+    placeholder: {
+        type: String,
+        default: ''
+    },
+    initialValue: {
+        type: String,
+        default: ''
+    },
+    confirmText: {
+        type: String,
+        default: 'Confirm'
+    },
+    cancelText: {
+        type: String,
+        default: 'Cancel'
     }
+});
 
-    onMounted(() => {
-        nextTick(() => {
-            inputRef.value?.focus();
-        });
+const emit = defineEmits(['confirm', 'cancel']);
+
+const inputValue = ref(props.initialValue);
+const inputRef = ref(null);
+
+function handleConfirm() {
+    emit('confirm', inputValue.value);
+}
+
+onMounted(() => {
+    nextTick(() => {
+        inputRef.value?.focus();
     });
+});
 </script>
 
 <style scoped>
