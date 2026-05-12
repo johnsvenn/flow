@@ -1,5 +1,5 @@
 import { join } from 'path';
-import { BrowserWindow, app, dialog, ipcMain } from 'electron';
+import { BrowserWindow, app, dialog, ipcMain, Menu, MenuItem } from 'electron';
 import {
     createEmptyFile,
     ensureDirectory,
@@ -47,6 +47,44 @@ function createWindow() {
     } else {
         mainWindow.loadFile(join(__dirname, '../renderer/index.html'));
     }
+
+    mainWindow.webContents.on('context-menu', (event, params) => {
+        const menu = new Menu();
+
+        // Add each spelling suggestion
+        for (const suggestion of params.dictionarySuggestions) {
+            menu.append(
+                new MenuItem({
+                    label: suggestion,
+                    click: () => mainWindow.webContents.replaceMisspelling(suggestion)
+                })
+            );
+        }
+
+        // Allow users to add the misspelled word to the dictionary
+        if (params.misspelledWord) {
+            if (menu.items.length > 0) {
+                menu.append(new MenuItem({ type: 'separator' }));
+            }
+            menu.append(
+                new MenuItem({
+                    label: 'Add to Dictionary',
+                    click: () => mainWindow.webContents.session.addWordToSpellCheckerDictionary(params.misspelledWord)
+                })
+            );
+        }
+
+        // Standard edit actions
+        if (menu.items.length > 0) {
+            menu.append(new MenuItem({ type: 'separator' }));
+        }
+
+        menu.append(new MenuItem({ label: 'Cut', role: 'cut', enabled: params.editFlags.canCut }));
+        menu.append(new MenuItem({ label: 'Copy', role: 'copy', enabled: params.editFlags.canCopy }));
+        menu.append(new MenuItem({ label: 'Paste', role: 'paste', enabled: params.editFlags.canPaste }));
+
+        menu.popup();
+    });
 }
 
 // --- IPC Handlers ---
@@ -98,7 +136,7 @@ function registerIpcHandlers() {
         return true;
     });
 
-    ipcMain.handle('file:save-as', async(_event, data) => {
+    ipcMain.handle('file:save-as', async (_event, data) => {
         const result = await dialog.showSaveDialog(mainWindow, {
             title: 'Save Notes As',
             defaultPath: join(NOTES_DIR, `${data.title || 'untitled'}.md`),
@@ -112,7 +150,7 @@ function registerIpcHandlers() {
         return result.filePath;
     });
 
-    ipcMain.handle('dialog:show-message-box', async(_event, options) => {
+    ipcMain.handle('dialog:show-message-box', async (_event, options) => {
         return await dialog.showMessageBox(mainWindow, options);
     });
 }

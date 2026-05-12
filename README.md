@@ -1,8 +1,8 @@
 # Flow
 
-A minimal desktop app for rapid repetitive data entry using numbered note shortcuts.
+A minimal desktop app for rapid repetitive data entry using keyboard shortcuts.
 
-The app is designed specifically to transcribe mindful observations as part of an art project, although it could be equally useful for recording other types of observations or notes such as a nature watch.
+The app is designed specifically to facilitate the transcription of mindful observations as part of a conceptual art project, although it could be equally useful for recording other types of observations or notes such as a nature watch.
 
 ## Overview
 
@@ -34,7 +34,7 @@ The application is built using the following technologies:
 
 1. Clone the repository or navigate to the project directory:
    ```bash
-   cd flow-notes
+   cd flow
    ```
 2. Install the dependencies:
    ```bash
