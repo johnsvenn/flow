@@ -48,14 +48,14 @@
             "output": "build"
         },
         "mac": {
-            "icon": "build/icons/icon.icns",
+            "icon": "src/icons/icon.icns",
             "target": [
                 "dmg",
                 "zip"
             ]
         },
         "linux": {
-            "icon": "build/icons",
+            "icon": "src/icons",
             "target": [
                 "AppImage",
                 "deb"
