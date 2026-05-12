@@ -14,6 +14,12 @@
 import BaseButton from '../BaseButton/BaseButton.vue';
 import BaseModal from './BaseModal.vue';
 
+/**
+ * @property {string} title - The title of the modal.
+ * @property {string} message - The message body.
+ * @property {string} confirmText - Text for the confirmation button.
+ * @property {string} cancelText - Text for the cancel button.
+ */
 defineProps({
     title: {
         type: String,

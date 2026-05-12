@@ -1,3 +1,7 @@
+/**
+ * Main entry point for the renderer process.
+ * Initialises the Vue application and mounts it to the DOM.
+ */
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';

@@ -14,6 +14,12 @@
 import * as LucideIcons from 'lucide-vue-next';
 import { computed } from 'vue';
 
+/**
+ * @property {string} icon - The name of the Lucide icon to display.
+ * @property {boolean} isDanger - Whether to apply danger styling.
+ * @property {boolean} isPrimary - Whether to apply primary styling.
+ * @property {string} label - The accessibility label for the button.
+ */
 const props = defineProps({
     icon: {
         type: String,
@@ -37,6 +43,11 @@ const props = defineProps({
 
 defineEmits(['click']);
 
+/**
+ * Resolves the icon component from the lucide-vue-next library.
+ *
+ * @type {import('vue').ComputedRef<import('vue').Component | null>}
+ */
 const iconComponent = computed(() => {
     if (!props.icon) return null;
     return LucideIcons[props.icon] || null;

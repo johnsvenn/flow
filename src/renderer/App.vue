@@ -201,26 +201,57 @@ import { computed, nextTick, onMounted, ref, toRaw, watch } from 'vue';
 
 // ---- State ----
 
+/** @type {import('vue').Ref<boolean>} Whether the 'New File' modal is visible. */
 const showNewFileModal = ref(false);
+
+/** @type {import('vue').Ref<boolean>} Whether the 'Help' modal is visible. */
 const showHelpModal = ref(false);
+
+/** @type {import('vue').Ref<string | null>} The path of the currently open file. */
 const filePath = ref(null);
+
+/** @type {import('vue').Ref<string>} The title of the current session. */
 const title = ref('');
+
+/** @type {import('vue').Ref<string>} The description of the current session. */
 const description = ref('');
+
+/** @type {import('vue').Ref<string[]>} The array of shortcut notes. */
 const notes = ref(Array(20).fill(''));
+
+/** @type {import('vue').Ref<string>} The main observations text body. */
 const body = ref('');
+
+/** @type {import('vue').Ref<'idle' | 'saving' | 'saved' | 'unsaved'>} Current save status. */
 const saveStatus = ref('idle');
+
+/** @type {import('vue').Ref<Array<{name: string, path: string}>>} List of available files. */
 const fileList = ref([]);
+
+/** @type {import('vue').Ref<string>} The path to the notes directory. */
 const notesDir = ref('');
+
+/** @type {import('vue').Ref<HTMLTextAreaElement | null>} Reference to the main textarea. */
 const textareaRef = ref(null);
 
 // ---- Computed ----
 
+/**
+ * Returns the basename of the current file path.
+ *
+ * @type {import('vue').ComputedRef<string>}
+ */
 const currentFilename = computed(() => {
     if (!filePath.value) return 'No file selected';
     const parts = filePath.value.split('/');
     return parts[parts.length - 1];
 });
 
+/**
+ * Returns a user-friendly label for the current save status.
+ *
+ * @type {import('vue').ComputedRef<string>}
+ */
 const statusLabel = computed(() => {
     switch (saveStatus.value) {
         case 'saved': return 'Saved';
@@ -232,8 +263,19 @@ const statusLabel = computed(() => {
 
 // ---- Display Helpers ----
 
+/**
+ * Keys used for the second row of shortcuts.
+ *
+ * @type {string[]}
+ */
 const QROW_KEYS = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'];
 
+/**
+ * Returns the key label to display for a given note index.
+ *
+ * @param {number} index - The index of the note.
+ * @returns {string} The key label (1-9, 0, or q-p).
+ */
 function displayKey(index) {
     if (index < 9) return String(index + 1);   // 1–9
     if (index === 9) return '0';               // 0
@@ -242,12 +284,25 @@ function displayKey(index) {
 
 // ---- Note Management ----
 
+/**
+ * Updates a specific note in the shortcuts list.
+ *
+ * @param {number} index - The index of the note to update.
+ * @param {string} value - The new value for the note.
+ * @returns {void}
+ */
 function updateNote(index, value) {
     const updated = [...notes.value];
     updated[index] = value;
     notes.value = updated;
 }
 
+/**
+ * Clears a specific note in the shortcuts list.
+ *
+ * @param {number} index - The index of the note to clear.
+ * @returns {void}
+ */
 function clearNote(index) {
     const updated = [...notes.value];
     updated[index] = '';
@@ -256,6 +311,13 @@ function clearNote(index) {
 
 // ---- Keyboard Shortcuts ----
 
+/**
+ * Handles keydown events on the textarea to trigger shortcuts.
+ * Appends the shortcut note to the body if Ctrl/Cmd + shortcut key is pressed.
+ *
+ * @param {KeyboardEvent} event - The keyboard event.
+ * @returns {void}
+ */
 function handleKeydown(event) {
     const isMod = event.ctrlKey || event.metaKey;
     if (!isMod) return;
@@ -295,6 +357,11 @@ function handleKeydown(event) {
 
 // ---- File Operations ----
 
+/**
+ * Refreshes the list of files from the notes directory.
+ *
+ * @returns {Promise<void>}
+ */
 async function refreshFileList() {
     try {
         fileList.value = await window.api.file.listFiles();
@@ -303,14 +370,30 @@ async function refreshFileList() {
     }
 }
 
+/**
+ * Shows the modal to create a new file.
+ *
+ * @returns {void}
+ */
 function handleNew() {
     showNewFileModal.value = true;
 }
 
+/**
+ * Shows the help/about modal.
+ *
+ * @returns {void}
+ */
 function helpModal() {
     showHelpModal.value = true;
 }
 
+/**
+ * Callback for when a new file name is confirmed in the modal.
+ *
+ * @param {string} name - The name of the new file.
+ * @returns {Promise<void>}
+ */
 async function onNewFileConfirm(name) {
     showNewFileModal.value = false;
     if (!name || !name.trim()) return;
@@ -324,12 +407,23 @@ async function onNewFileConfirm(name) {
     }
 }
 
+/**
+ * Handles the selection of a file from the dropdown.
+ *
+ * @param {Event} event - The change event from the select element.
+ * @returns {Promise<void>}
+ */
 async function handleFileSelect(event) {
     const selectedPath = event.target.value;
     if (!selectedPath) return;
     await loadFile(selectedPath);
 }
 
+/**
+ * Handles the 'Save As' action.
+ *
+ * @returns {Promise<void>}
+ */
 async function handleSaveAs() {
     try {
         const newPath = await window.api.file.saveAs({
@@ -349,6 +443,12 @@ async function handleSaveAs() {
     }
 }
 
+/**
+ * Loads a file's content and populates the application state.
+ *
+ * @param {string} path - The path to the file to load.
+ * @returns {Promise<void>}
+ */
 async function loadFile(path) {
     try {
         const data = await window.api.file.open(path);
@@ -368,9 +468,17 @@ async function loadFile(path) {
 
 // ---- Auto-Save (2s debounce) ----
 
+/** @type {number | null} Timeout ID for the debounced save function. */
 let saveTimeout = null;
+/** @type {number} Number of watcher triggers to skip before saving. */
 let skipSaveCount = 0;
 
+/**
+ * Debounced save function that triggers after 2 seconds of inactivity.
+ * Skips saving if `skipSaveCount` is greater than 0.
+ *
+ * @returns {void}
+ */
 function debouncedSave() {
     if (!filePath.value) return;
     if (skipSaveCount > 0) {

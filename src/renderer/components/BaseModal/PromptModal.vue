@@ -21,6 +21,14 @@ import BaseButton from '../BaseButton/BaseButton.vue';
 import BaseModal from './BaseModal.vue';
 import { nextTick, onMounted, ref } from 'vue';
 
+/**
+ * @property {string} title - The title of the modal.
+ * @property {string} message - The message shown above the input.
+ * @property {string} placeholder - Placeholder text for the input.
+ * @property {string} initialValue - The initial value of the input.
+ * @property {string} confirmText - Text for the confirmation button.
+ * @property {string} cancelText - Text for the cancel button.
+ */
 const props = defineProps({
     title: {
         type: String,
@@ -50,9 +58,16 @@ const props = defineProps({
 
 const emit = defineEmits(['confirm', 'cancel']);
 
+/** @type {import('vue').Ref<string>} The current value of the input. */
 const inputValue = ref(props.initialValue);
+/** @type {import('vue').Ref<HTMLInputElement | null>} Reference to the input element. */
 const inputRef = ref(null);
 
+/**
+ * Emits the confirm event with the current input value.
+ *
+ * @returns {void}
+ */
 function handleConfirm() {
     emit('confirm', inputValue.value);
 }

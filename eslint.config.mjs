@@ -1,10 +1,11 @@
 import js from "@eslint/js";
 import globals from "globals";
 import pluginVue from "eslint-plugin-vue";
+import jsdoc from "eslint-plugin-jsdoc";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig([
-    { files: ["**/*.{js,mjs,cjs,vue}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+    { files: ["**/*.{js,mjs,cjs,vue}"], plugins: { js, jsdoc }, extends: ["js/recommended"], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
     pluginVue.configs["flat/essential"],
     // Project rules for JS and Vue files
     {
@@ -31,6 +32,14 @@ export default defineConfig([
                 ignoreMemberSort: true,
                 memberSyntaxSortOrder: ['none', 'all', 'single', 'multiple'],
             }],
+            'jsdoc/tag-lines': [
+                'error',
+                'any',
+                {
+                    startLines: 1,
+                    endLines: 0,
+                },
+            ],
         },
     },
 ]);

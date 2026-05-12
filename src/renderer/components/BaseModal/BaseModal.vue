@@ -19,6 +19,10 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 
+/**
+ * @property {string} title - The title displayed in the modal header.
+ * @property {boolean} showCloseButton - Whether to display the close button.
+ */
 defineProps({
     title: {
         type: String,
@@ -32,6 +36,7 @@ defineProps({
 
 defineEmits(['close']);
 
+/** @type {import('vue').Ref<HTMLElement | null>} Reference to the modal container. */
 const modalRef = ref(null);
 
 onMounted(() => {

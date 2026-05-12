@@ -9,10 +9,25 @@ import {
     writeFile
 } from './services/fileService.js';
 
+/**
+ * Path to the directory where notes are stored.
+ *
+ * @type {string}
+ */
 const NOTES_DIR = join(app.getPath('documents'), 'Flow');
 
+/**
+ * The main application window.
+ *
+ * @type {BrowserWindow | null}
+ */
 let mainWindow = null;
 
+/**
+ * Creates the main application window.
+ *
+ * @returns {void}
+ */
 function createWindow() {
     mainWindow = new BrowserWindow({
         width: 1100,
@@ -36,6 +51,11 @@ function createWindow() {
 
 // --- IPC Handlers ---
 
+/**
+ * Registers all IPC handlers for file operations and UI dialogs.
+ *
+ * @returns {void}
+ */
 function registerIpcHandlers() {
     ipcMain.handle('file:ensure-dir', () => {
         ensureDirectory(NOTES_DIR);
