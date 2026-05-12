@@ -32,7 +32,7 @@ function setupMockFile() {
         path: '/mock/test.md',
         title: 'Test',
         description: '',
-        notes: Array(10).fill(''),
+        notes: Array(20).fill(''),
         body: 'Initial'
     })
     window.api.file.listFiles.mockResolvedValue([
@@ -49,12 +49,12 @@ describe('Rendering', () => {
         expect(wrapper.find('.main-content').exists()).toBe(false)
     })
 
-    it('renders all 10 note input fields', async () => {
+    it('renders all 20 note input fields', async () => {
         setupMockFile()
         const wrapper = await mountApp()
         await selectFileInApp(wrapper)
 
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < 20; i++) {
             expect(wrapper.find(`#note-input-${i}`).exists()).toBe(true)
         }
     })
@@ -278,7 +278,7 @@ describe('File operations', () => {
             path: '/mock/Documents/Flow/untitled.md',
             title: '',
             description: '',
-            notes: Array(10).fill(''),
+            notes: Array(20).fill(''),
             body: ''
         })
 
@@ -300,7 +300,7 @@ describe('File operations', () => {
             path: '/mock/nature.md',
             title: 'Nature Walk',
             description: 'Morning observations',
-            notes: ['I see frog', 'I hear bird', '', '', '', '', '', '', '', ''],
+            notes: ['I see frog', 'I hear bird', ...Array(18).fill('')],
             body: 'I see frog\nI hear bird\n'
         })
 
@@ -364,14 +364,14 @@ describe('File operations', () => {
                 path: '/mock/file-a.md',
                 title: 'File A',
                 description: '',
-                notes: Array(10).fill(''),
+                notes: Array(20).fill(''),
                 body: 'Content A'
             })
             .mockResolvedValueOnce({
                 path: '/mock/file-b.md',
                 title: 'File B',
                 description: '',
-                notes: Array(10).fill(''),
+                notes: Array(20).fill(''),
                 body: 'Content B'
             })
 

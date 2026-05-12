@@ -2,6 +2,8 @@ import matter from 'gray-matter';
 import { basename, extname, join } from 'path';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 
+export const MAX_NOTES = 20;
+
 /**
  * Ensure a directory exists, creating it (and parents) if necessary.
  *
@@ -91,14 +93,14 @@ export function createEmptyFile(filePath) {
     const content = serializeFile({
         title: '',
         description: '',
-        notes: Array(10).fill(''),
+        notes: Array(MAX_NOTES).fill(''),
         body: ''
     });
     writeFile(filePath, content);
 }
 
 /**
- * Ensure the notes array is always exactly 10 entries long,
+ * Ensure the notes array is always exactly MAX_NOTES entries long,
  * padding with empty strings or truncating as needed.
  *
  * @param {string[]} notes - The input notes array.
@@ -106,6 +108,6 @@ export function createEmptyFile(filePath) {
  */
 function normaliseNotes(notes) {
     const arr = Array.isArray(notes) ? notes.map((n) => (n == null ? '' : String(n))) : [];
-    while (arr.length < 10) arr.push('');
-    return arr.slice(0, 10);
+    while (arr.length < MAX_NOTES) arr.push('');
+    return arr.slice(0, MAX_NOTES);
 }

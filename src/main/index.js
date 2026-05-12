@@ -136,7 +136,7 @@ function registerIpcHandlers() {
         return true;
     });
 
-    ipcMain.handle('file:save-as', async (_event, data) => {
+    ipcMain.handle('file:save-as', async(_event, data) => {
         const result = await dialog.showSaveDialog(mainWindow, {
             title: 'Save Notes As',
             defaultPath: join(NOTES_DIR, `${data.title || 'untitled'}.md`),
@@ -150,7 +150,7 @@ function registerIpcHandlers() {
         return result.filePath;
     });
 
-    ipcMain.handle('dialog:show-message-box', async (_event, options) => {
+    ipcMain.handle('dialog:show-message-box', async(_event, options) => {
         return await dialog.showMessageBox(mainWindow, options);
     });
 }

@@ -14,7 +14,7 @@ const mockApi = {
             path: '/mock/test.md',
             title: '',
             description: '',
-            notes: Array(10).fill(''),
+            notes: Array(20).fill(''),
             body: ''
         }),
         save: vi.fn().mockResolvedValue(true),
@@ -47,7 +47,7 @@ beforeEach(() => {
         path: '/mock/test.md',
         title: '',
         description: '',
-        notes: Array(10).fill(''),
+        notes: Array(20).fill(''),
         body: ''
     })
     mockApi.file.save.mockResolvedValue(true)

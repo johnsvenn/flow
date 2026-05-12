@@ -51,7 +51,7 @@ describe('parseFile', () => {
         expect(result.notes[0]).toBe('I see frog')
         expect(result.notes[1]).toBe('I hear blackbird')
         expect(result.notes[2]).toBe('I see robin')
-        expect(result.notes).toHaveLength(10)
+        expect(result.notes).toHaveLength(20)
         expect(result.body).toContain('I see frog')
         expect(result.body).toContain('I see robin')
     })
@@ -64,7 +64,7 @@ describe('parseFile', () => {
 
         expect(result.title).toBe('')
         expect(result.description).toBe('')
-        expect(result.notes).toHaveLength(10)
+        expect(result.notes).toHaveLength(20)
         expect(result.notes.every((n) => n === '')).toBe(true)
         expect(result.body).toContain('Just some text content')
     })
@@ -84,7 +84,7 @@ describe('parseFile', () => {
 
         expect(result.title).toBe('Partial')
         expect(result.description).toBe('')
-        expect(result.notes).toHaveLength(10)
+        expect(result.notes).toHaveLength(20)
     })
 })
 
@@ -95,7 +95,7 @@ describe('serializeFile', () => {
         const data = {
             title: 'Test Title',
             description: 'Test Desc',
-            notes: ['Note A', 'Note B', '', '', '', '', '', '', '', ''],
+            notes: ['Note A', 'Note B', ...Array(18).fill('')],
             body: 'Line 1\nLine 2\n'
         }
 
@@ -110,7 +110,7 @@ describe('serializeFile', () => {
         expect(parsed.notes[0]).toBe('Note A')
         expect(parsed.notes[1]).toBe('Note B')
         expect(parsed.notes[2]).toBe('')
-        expect(parsed.notes).toHaveLength(10)
+        expect(parsed.notes).toHaveLength(20)
         expect(parsed.body).toContain('Line 1')
         expect(parsed.body).toContain('Line 2')
     })
@@ -119,7 +119,7 @@ describe('serializeFile', () => {
         const data = {
             title: '',
             description: '',
-            notes: ['Only first', '', '', '', '', '', '', '', '', ''],
+            notes: ['Only first', ...Array(19).fill('')],
             body: ''
         }
 
@@ -133,7 +133,7 @@ describe('serializeFile', () => {
         const data = {
             title: '',
             description: '',
-            notes: Array(10).fill(''),
+            notes: Array(20).fill(''),
             body: 'Line 1\nLine 2\n\n'
         }
 
